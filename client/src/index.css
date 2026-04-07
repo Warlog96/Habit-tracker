@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/* ─── Custom Theme Variables ─────────────────────────────── */
+@theme {
+  --color-zen-50: #f8f7ff;
+  --color-zen-100: #f0eeff;
+  --color-zen-200: #e4e0ff;
+  --color-zen-300: #cdc6ff;
+  --color-zen-400: #a99aff;
+  --color-zen-500: #8b78ff;
+  --color-zen-600: #7c5cf7;
+  --color-zen-700: #6d46e3;
+  --color-zen-800: #5b39bf;
+  --color-zen-900: #4c319c;
+
+  --color-surface-light: #fafaf9;
+  --color-surface-card: #ffffff;
+  --color-surface-dark: #0f0f14;
+  --color-surface-card-dark: #1a1a24;
+  --color-surface-elevated-dark: #24243a;
+
+  --color-text-primary: #1a1a2e;
+  --color-text-secondary: #6b7280;
+  --color-text-muted: #9ca3af;
+  --color-text-primary-dark: #f0eeff;
+  --color-text-secondary-dark: #a0a0b8;
+
+  --color-mood-great: #10b981;
+  --color-mood-good: #34d399;
+  --color-mood-neutral: #fbbf24;
+  --color-mood-low: #f97316;
+  --color-mood-struggling: #ef4444;
+
+  --color-heat-0: #1e1e2e;
+  --color-heat-1: #3b2f6e;
+  --color-heat-2: #6d46e3;
+  --color-heat-3: #8b78ff;
+  --color-heat-4: #a99aff;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ─── Base Styles ────────────────────────────────────────── */
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Light mode defaults */
+  :root {
+    --bg: var(--color-surface-light);
+    --card-bg: var(--color-surface-card);
+    --text-primary: var(--color-text-primary);
+    --text-secondary: var(--color-text-secondary);
+    --text-muted: var(--color-text-muted);
+    --border: #e5e7eb;
+    --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.04), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.06), 0 4px 6px -4px rgb(0 0 0 / 0.06);
+  }
+
+  /* Dark mode */
+  .dark {
+    --bg: var(--color-surface-dark);
+    --card-bg: var(--color-surface-card-dark);
+    --text-primary: var(--color-text-primary-dark);
+    --text-secondary: var(--color-text-secondary-dark);
+    --text-muted: #6b6b80;
+    --border: #2a2a3e;
+    --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.2);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4);
+  }
+}
+
+/* ─── Utility Classes ────────────────────────────────────── */
+@layer utilities {
+  .bg-app { background-color: var(--bg); }
+  .bg-card { background-color: var(--card-bg); }
+  .text-heading { color: var(--text-primary); }
+  .text-body { color: var(--text-secondary); }
+  .text-muted { color: var(--text-muted); }
+  .border-subtle { border-color: var(--border); }
+  .shadow-card { box-shadow: var(--shadow); }
+  .shadow-card-md { box-shadow: var(--shadow-md); }
+  .shadow-card-lg { box-shadow: var(--shadow-lg); }
+}
+
+/* ─── Skeleton Loading Animation ─────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--border) 25%,
+    transparent 50%,
+    var(--border) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 0.5rem;
+}
+
+/* ─── Custom Scrollbar ───────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ─── Focus Styles ───────────────────────────────────────── */
+input:focus, button:focus-visible {
+  outline: 2px solid var(--color-zen-500);
+  outline-offset: 2px;
+}
+
+/* ─── Transitions ────────────────────────────────────────── */
+.transition-theme {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
